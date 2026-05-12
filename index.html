@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lalu Muh. Amrullah - Data Analyst Portfolio</title>
+  <meta name="description" content="Portofolio Lalu Muh. Amrullah, Lulusan S1 Statistika dan Data Analyst.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar fade-in-up">
+    <div class="container nav-container">
+      <div class="logo">LMA<span class="text-gradient">.</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Beranda</a></li>
+        <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+        <li><a href="proyek.html" class="nav-link">Proyek</a></li>
+        <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero-content fade-in-up delay-1">
+      <h2 class="text-gradient">Halo, saya</h2>
+      <h1 style="margin-bottom: 0.5rem;">Lalu Muh. Amrullah</h1>
+      <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary); font-weight: 500;">
+        Seorang <span id="typing-text" style="color: var(--accent-teal); font-weight: 700;"></span><span class="cursor" style="color: var(--accent-teal); font-weight: 700;">|</span>
+      </h3>
+      <p class="subtitle" style="text-align: justify;">Lulusan S1 Statistika Universitas Hamzanwadi dengan pengalaman analitik di BGTK NTB & BPS NTB. Berorientasi pada akurasi data untuk menghasilkan wawasan yang mudah dipahami guna mendukung pengambilan keputusan strategis.</p>
+      <div class="hero-buttons">
+        <a href="proyek.html" class="btn btn-primary">Lihat Proyek</a>
+        <a href="CV_Lalu_Muh_Amrullah.pdf" target="_blank" class="btn btn-outline" style="border-color: var(--accent-teal); color: var(--accent-teal);">📄 Unduh CV</a>
+        <a href="tentang.html" class="btn btn-outline">Tentang Saya</a>
+      </div>
+    </div>
+    <div class="hero-image-container fade-in-up delay-2">
+      <!-- Wrapped in an elegant frame -->
+      <div class="image-frame">
+        <img src="profile.jpg.png" alt="Lalu Muh. Amrullah" class="hero-image">
+      </div>
+    </div>
+  </section>
+
+  <!-- Typing Effect Script -->
+  <script>
+    const texts = ["Data Analyst", "Statistician", "Problem Solver"];
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+    let isDeleting = false;
+    
+    (function type(){
+      if(count === texts.length) count = 0;
+      currentText = texts[count];
+      
+      if(isDeleting){
+        letter = currentText.slice(0, --index);
+      } else {
+        letter = currentText.slice(0, ++index);
+      }
+      
+      document.getElementById('typing-text').textContent = letter;
+      
+      let typeSpeed = isDeleting ? 50 : 100;
+      
+      if(!isDeleting && letter.length === currentText.length){
+        typeSpeed = 2000; // Pause at the end
+        isDeleting = true;
+      } else if(isDeleting && letter.length === 0){
+        isDeleting = false;
+        count++;
+        typeSpeed = 500; // Pause before typing next word
+      }
+      
+      setTimeout(type, typeSpeed);
+    }());
+  </script>
+  <style>
+    .cursor { animation: blink 1s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  </style>
+</body>
+</html>
